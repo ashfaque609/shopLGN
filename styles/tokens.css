@@ -1,23 +1,23 @@
 /* ==========================================================================
    SHOP. LETS GAME NOW — Design Tokens
-   Brand DNA derived directly from the LetsGameNow logo:
-   - Electric Cyan (#00B4D8) — Primary signature accent ("O" in SHOP & GAME)
-   - Esports Crimson (#EF233C) — Signal energy accent ("LETS" badge spark)
+   Exact brand pixel colors sampled directly from the original LetsGameNow logo:
+   - LetsGameNow Aqua Cyan (#5CD4DC) — "N" & controller action buttons
+   - LetsGameNow Coral Red (#DC5C5C) — "L" & controller D-pad
    - Carbon Obsidian (#07090F..#172030) — Precision hardware chassis
    ========================================================================== */
 
 :root {
-  /* Brand Logo Colors */
-  --lgn-cyan: #00B4D8;
-  --lgn-cyan-bright: #22D3EE;
-  --lgn-cyan-deep: #0086A8;
-  --lgn-cyan-glow: rgba(0, 180, 216, 0.28);
-  --lgn-cyan-subtle: rgba(0, 180, 216, 0.10);
+  /* Exact Original Logo Brand Colors */
+  --lgn-cyan: #5CD4DC;
+  --lgn-cyan-bright: #7CE4EB;
+  --lgn-cyan-deep: #39B4BD;
+  --lgn-cyan-glow: rgba(92, 212, 220, 0.28);
+  --lgn-cyan-subtle: rgba(92, 212, 220, 0.11);
 
-  --lgn-red: #EF233C;
-  --lgn-red-bright: #FF3B53;
-  --lgn-red-glow: rgba(239, 35, 60, 0.25);
-  --lgn-red-subtle: rgba(239, 35, 60, 0.12);
+  --lgn-red: #DC5C5C;
+  --lgn-red-bright: #EC6F6F;
+  --lgn-red-glow: rgba(220, 92, 92, 0.26);
+  --lgn-red-subtle: rgba(220, 92, 92, 0.14);
 
   /* Machined Dark Surfaces */
   --bg-canvas: #07090F;
@@ -37,7 +37,7 @@
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-default: rgba(255, 255, 255, 0.11);
   --border-strong: rgba(255, 255, 255, 0.20);
-  --border-cyan: rgba(0, 180, 216, 0.45);
+  --border-cyan: rgba(92, 212, 220, 0.45);
 
   /* Semantic Status */
   --status-in-stock: #10B981;
@@ -62,6 +62,6 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-cyan: 0 0 28px rgba(0, 180, 216, 0.22);
+  --shadow-cyan: 0 0 28px rgba(92, 212, 220, 0.24);
   --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72);
 }

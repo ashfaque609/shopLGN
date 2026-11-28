@@ -117,7 +117,7 @@ a {
   gap: 24px;
 }
 
-/* Brand Logo SVG */
+/* Original Brand Logo Image */
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -126,12 +126,31 @@ a {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .brand-logo:hover {
-  opacity: 0.94;
+  opacity: 0.92;
 }
-.brand-logo svg {
-  height: 34px;
+.brand-logo img.brand-logo-img {
+  height: 40px;
   width: auto;
   display: block;
+  object-fit: contain;
+}
+.site-footer .brand-logo img.brand-logo-img {
+  height: 46px;
+}
+.mobile-nav-head .brand-logo img.brand-logo-img {
+  height: 34px;
+}
+.brand-shop-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--lgn-cyan-subtle);
+  border: 1px solid rgba(92, 212, 220, 0.35);
+  color: var(--lgn-cyan-bright);
 }
 
 /* Primary Nav — 4 Clean Single-Line Links */
@@ -4152,8 +4171,12 @@ select:focus-visible {
     gap: 8px;
   }
 
-  .brand-logo svg {
-    height: 25px;
+  .brand-logo img.brand-logo-img {
+    height: 32px;
+  }
+  .brand-shop-tag {
+    font-size: 0.6rem;
+    padding: 2px 5px;
   }
 
   .header-actions {
