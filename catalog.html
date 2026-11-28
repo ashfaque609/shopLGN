@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function(){try{var p=new URLSearchParams(location.search).get('view');if(p==='desktop'){sessionStorage.setItem('lgn_view_mode','desktop');}else if(p==='mobile'){sessionStorage.removeItem('lgn_view_mode');}if(p==='desktop'||sessionStorage.getItem('lgn_view_mode')==='desktop'){document.getElementById('viewportMeta').setAttribute('content','width=1440');}}catch(e){}})();
+  </script>
   <title>Catalog — SHOP. LETS GAME NOW</title>
   <meta name="description" content="Browse the full Shop LetsGameNow hardware catalog: RTX 50-series GPUs, Intel & AMD CPUs, DDR5 RAM, NVMe SSDs, Monitors, Consoles, and Esports Gear." />
 
