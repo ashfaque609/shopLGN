@@ -1,0 +1,67 @@
+/* ==========================================================================
+   SHOP. LETS GAME NOW — Design Tokens
+   Brand DNA derived directly from the LetsGameNow logo:
+   - Electric Cyan (#00B4D8) — Primary signature accent ("O" in SHOP & GAME)
+   - Esports Crimson (#EF233C) — Signal energy accent ("LETS" badge spark)
+   - Carbon Obsidian (#07090F..#172030) — Precision hardware chassis
+   ========================================================================== */
+
+:root {
+  /* Brand Logo Colors */
+  --lgn-cyan: #00B4D8;
+  --lgn-cyan-bright: #22D3EE;
+  --lgn-cyan-deep: #0086A8;
+  --lgn-cyan-glow: rgba(0, 180, 216, 0.28);
+  --lgn-cyan-subtle: rgba(0, 180, 216, 0.10);
+
+  --lgn-red: #EF233C;
+  --lgn-red-bright: #FF3B53;
+  --lgn-red-glow: rgba(239, 35, 60, 0.25);
+  --lgn-red-subtle: rgba(239, 35, 60, 0.12);
+
+  /* Machined Dark Surfaces */
+  --bg-canvas: #07090F;
+  --bg-elevated: #0C1018;
+  --bg-surface: #111723;
+  --bg-surface-hover: #161F2E;
+  --bg-glass: rgba(10, 14, 23, 0.78);
+  --bg-studio-stage: #F2F5F9;
+
+  /* Typography Ink */
+  --ink-primary: #F4F7FB;
+  --ink-secondary: #98A6BA;
+  --ink-muted: #64748B;
+  --ink-inverse: #07090F;
+
+  /* Hairline Precision Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --border-cyan: rgba(0, 180, 216, 0.45);
+
+  /* Semantic Status */
+  --status-in-stock: #10B981;
+  --status-low: #F59E0B;
+  --status-sold-out: #64748B;
+
+  /* Typography */
+  --font-display: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1360px;
+  --header-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Motion & Depth */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-cyan: 0 0 28px rgba(0, 180, 216, 0.22);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
