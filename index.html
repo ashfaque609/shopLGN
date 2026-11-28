@@ -128,6 +128,10 @@
           <span>Cart</span>
           <span class="cart-badge" id="cartCountBadge">0</span>
         </button>
+
+        <button class="mobile-menu-btn" id="openMobileNavBtn" type="button" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -601,6 +605,60 @@
        INTERACTIVE OVERLAYS: Backdrop, Search Modal, Quick View, Cart Drawer
        ====================================================================== -->
   <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- Slide-out Mobile Navigation Drawer -->
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-nav-head">
+      <a href="./index.html" class="brand-logo" aria-label="Shop Lets Game Now">
+        <svg viewBox="0 0 248 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="32" fill="#F8FAFC" font-family="Rajdhani, sans-serif" font-weight="700" font-size="34" letter-spacing="1.5">SH</text>
+          <text x="45" y="32" fill="#00B4D8" font-family="Rajdhani, sans-serif" font-weight="700" font-size="34" letter-spacing="1.5">O</text>
+          <text x="68" y="32" fill="#F8FAFC" font-family="Rajdhani, sans-serif" font-weight="700" font-size="34" letter-spacing="1.5">P</text>
+          <circle cx="94" cy="28" r="3.4" fill="#00B4D8" />
+          <rect x="108" y="8" width="1.5" height="28" fill="rgba(255,255,255,0.16)" />
+          <g transform="translate(119, 4)">
+            <rect x="0" y="2" width="4" height="10" rx="1" fill="#EF233C" />
+            <text x="8" y="11" fill="#F8FAFC" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13" letter-spacing="1.4">LETS</text>
+            <text x="0" y="23" fill="#00B4D8" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.4">GAME</text>
+            <text x="0" y="35" fill="#F8FAFC" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13" letter-spacing="1.4">NOW</text>
+          </g>
+        </svg>
+      </a>
+      <button class="modal-close" style="position:static;" id="closeMobileNavBtn" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <div class="mobile-nav-body">
+      <div class="mobile-nav-primary">
+        <a href="./index.html" class="mobile-nav-link active">Home <span>→</span></a>
+        <a href="./catalog.html" class="mobile-nav-link">Full Catalog <span>→</span></a>
+        <a href="./bundles.html" class="mobile-nav-link"><span>Bundles &amp; Deals</span> <span class="nav-pill-tag">PS5 + Chair</span></a>
+        <a href="./rig-finder.html" class="mobile-nav-link">Rig Finder <span>→</span></a>
+      </div>
+      <div>
+        <div class="mobile-nav-section-title">Shop By Category</div>
+        <div class="mobile-cat-grid">
+          <a href="./catalog.html?category=gpus" class="mobile-cat-chip">Graphics Cards</a>
+          <a href="./catalog.html?category=processors" class="mobile-cat-chip">Processors</a>
+          <a href="./catalog.html?category=rams" class="mobile-cat-chip">RAMs</a>
+          <a href="./catalog.html?category=ssds" class="mobile-cat-chip">SSDs</a>
+          <a href="./catalog.html?category=monitors" class="mobile-cat-chip">Monitors</a>
+          <a href="./catalog.html?category=laptops" class="mobile-cat-chip">Laptops</a>
+          <a href="./catalog.html?category=motherboards" class="mobile-cat-chip">Motherboards</a>
+          <a href="./catalog.html?category=keyboards" class="mobile-cat-chip">Keyboards</a>
+          <a href="./catalog.html?category=smps" class="mobile-cat-chip">SMPS</a>
+          <a href="./catalog.html?category=consoles" class="mobile-cat-chip">Consoles</a>
+          <a href="./catalog.html?category=gaming-chairs" class="mobile-cat-chip">Gaming Chairs</a>
+        </div>
+      </div>
+      <div class="support-contact-card" style="margin-bottom:0;">
+        <a href="tel:+919123754208" class="support-phone">+91-9123754208</a>
+        <div class="support-hours">Mon–Sat · 10 AM – 7 PM IST</div>
+        <div style="display:flex; gap:10px; margin-top:10px; font-size:0.78rem;">
+          <a href="https://shopletsgamenow.shiprocket.co/tracking" target="_blank" rel="noopener" class="text-cyan">Track Order ↗</a>
+          <a href="https://re-buy.in/" target="_blank" rel="noopener" class="text-cyan">Refurbished ↗</a>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Predictive Command Search Modal (⌘K) -->
   <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search hardware catalog">

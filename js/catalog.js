@@ -388,13 +388,22 @@ const backdrop = document.getElementById('overlayBackdrop');
 const searchModal = document.getElementById('searchModal');
 const quickViewModal = document.getElementById('quickViewModal');
 const cartDrawer = document.getElementById('cartDrawer');
+const mobileNavDrawer = document.getElementById('mobileNavDrawer');
 
 function closeAllOverlays() {
   backdrop.classList.remove('open');
   searchModal.classList.remove('open');
   quickViewModal.classList.remove('open');
   cartDrawer.classList.remove('open');
+  mobileNavDrawer?.classList.remove('open');
   document.body.style.overflow = '';
+}
+
+function openMobileNav() {
+  closeAllOverlays();
+  backdrop.classList.add('open');
+  mobileNavDrawer?.classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
 function addToCart(productId, notify = true) {
@@ -682,6 +691,10 @@ function bindEvents() {
     document.getElementById('filterSidebar').classList.toggle('mobile-open');
   });
 
+  document.getElementById('closeMobileFiltersBtn')?.addEventListener('click', () => {
+    document.getElementById('filterSidebar').classList.remove('mobile-open');
+  });
+
   // Global delegated clicks
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-item')) closeNavDropdowns();
@@ -747,6 +760,8 @@ function bindEvents() {
   document.getElementById('openSearchBtn').addEventListener('click', openSearch);
   document.getElementById('openCartBtn').addEventListener('click', openCart);
   document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
+  document.getElementById('openMobileNavBtn')?.addEventListener('click', openMobileNav);
+  document.getElementById('closeMobileNavBtn')?.addEventListener('click', closeAllOverlays);
   backdrop.addEventListener('click', closeAllOverlays);
   document.getElementById('searchInput').addEventListener('input', (e) => renderSearchResults(e.target.value));
 
