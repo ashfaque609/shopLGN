@@ -48,11 +48,19 @@
         <a href="./catalog.html" class="nav-link">Catalog</a>
 
         <a href="./bundles.html" class="nav-link">
-          Bundles &amp; Deals
+          Bundles
           <span class="nav-pill-tag">PS5 + Chair</span>
         </a>
 
+        <a href="./chair.html" class="nav-link">ISGL Chair</a>
+
         <a href="./rig-finder.html" class="nav-link">Rig Finder</a>
+
+        <a href="https://re-buy.in/" target="_blank" rel="noopener" class="nav-link nav-refurb-highlight">
+          <span class="refurb-spark" aria-hidden="true"></span>
+          <span>Refurbished</span>
+          <span class="refurb-badge">RE-BUY ↗</span>
+        </a>
 
         <div class="nav-item" id="supportNav">
           <button class="nav-link" type="button" aria-expanded="false" data-dropdown-toggle="supportNav">
@@ -125,6 +133,7 @@
          ==================================================================== -->
     <section class="hero-section">
       <div class="container">
+        <div class="hero-showcase-wrap" id="heroShowcaseWrap">
         <div class="hero-frame hero-showcase" id="heroFrame" data-active-slide="0">
           <!-- Layered Full-Bleed Clean Studio Product Visuals -->
           <div class="hero-media-stack" id="heroMediaStack">
@@ -350,10 +359,10 @@
                 </div>
 
                 <div class="hero-cta-row">
-                  <button type="button" class="btn btn-primary btn-shimmer" data-quickview="cellbell-transformer-chair">
-                    Inspect Chair · ₹11,999
+                  <a href="./chair.html" class="btn btn-primary btn-shimmer">
+                    Explore ISGL Chair · ₹11,999
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </button>
+                  </a>
                   <a href="./bundles.html?bundle=ps5-chair" class="btn btn-secondary">
                     Get Free w/ PS5
                   </a>
@@ -415,54 +424,55 @@
               </div>
             </button>
           </div>
+        </div>
 
-          <!-- Integrated Flagship Product Switcher Dock -->
-          <div class="hero-flagship-dock" id="heroFlagshipDock" role="tablist" aria-label="Featured flagship products">
-            <button type="button" class="hero-dock-tab active" role="tab" aria-selected="true" data-go-slide="0">
-              <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
-              <img src="./public/images/hero-rig.jpg" alt="" class="hero-dock-thumb" />
-              <span class="hero-dock-text">
-                <span class="hero-dock-kicker">01 · Flagship PC</span>
-                <strong>RTX 5090 Rig</strong>
-              </span>
+        <!-- Distinct Standalone Flagship Product Switcher Bar (Cleanly Separated Below Banner) -->
+        <div class="hero-flagship-dock" id="heroFlagshipDock" role="tablist" aria-label="Featured flagship products">
+          <button type="button" class="hero-dock-tab active" role="tab" aria-selected="true" data-go-slide="0">
+            <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
+            <img src="./public/images/hero-rig.jpg" alt="" class="hero-dock-thumb" />
+            <span class="hero-dock-text">
+              <span class="hero-dock-kicker">01 · Flagship PC</span>
+              <strong>RTX 5090 Rig</strong>
+            </span>
+          </button>
+
+          <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="1">
+            <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
+            <img src="./public/images/hero-ps5-chair.jpg" alt="" class="hero-dock-thumb" />
+            <span class="hero-dock-text">
+              <span class="hero-dock-kicker">02 · Free Chair Combo</span>
+              <strong>PS5 + CellBell</strong>
+            </span>
+          </button>
+
+          <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="2">
+            <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
+            <img src="./public/images/hero-gaming-chair.jpg" alt="" class="hero-dock-thumb" />
+            <span class="hero-dock-text">
+              <span class="hero-dock-kicker">03 · 180° Recline</span>
+              <strong>ISGL Gaming Chair</strong>
+            </span>
+          </button>
+
+          <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="3">
+            <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
+            <img src="./public/images/hero-gaming-laptops.jpg" alt="" class="hero-dock-thumb" />
+            <span class="hero-dock-text">
+              <span class="hero-dock-kicker">04 · Portable Power</span>
+              <strong>Gaming Laptops</strong>
+            </span>
+          </button>
+
+          <div class="hero-dock-controls">
+            <button type="button" class="hero-nav-arrow" id="heroPrevBtn" aria-label="Previous flagship product">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-
-            <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="1">
-              <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
-              <img src="./public/images/hero-ps5-chair.jpg" alt="" class="hero-dock-thumb" />
-              <span class="hero-dock-text">
-                <span class="hero-dock-kicker">02 · Free Chair Combo</span>
-                <strong>PS5 + CellBell</strong>
-              </span>
+            <button type="button" class="hero-nav-arrow" id="heroNextBtn" aria-label="Next flagship product">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
             </button>
-
-            <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="2">
-              <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
-              <img src="./public/images/hero-gaming-chair.jpg" alt="" class="hero-dock-thumb" />
-              <span class="hero-dock-text">
-                <span class="hero-dock-kicker">03 · 180° Recline</span>
-                <strong>ISGL Gaming Chair</strong>
-              </span>
-            </button>
-
-            <button type="button" class="hero-dock-tab" role="tab" aria-selected="false" data-go-slide="3">
-              <span class="hero-dock-progress"><span class="hero-dock-progress-fill"></span></span>
-              <img src="./public/images/hero-gaming-laptops.jpg" alt="" class="hero-dock-thumb" />
-              <span class="hero-dock-text">
-                <span class="hero-dock-kicker">04 · Portable Power</span>
-                <strong>Gaming Laptops</strong>
-              </span>
-            </button>
-
-            <div class="hero-dock-controls">
-              <button type="button" class="hero-nav-arrow" id="heroPrevBtn" aria-label="Previous flagship product">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="hero-nav-arrow" id="heroNextBtn" aria-label="Next flagship product">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -860,6 +870,7 @@
         <a href="./catalog.html" class="mobile-nav-link">Full Catalog <span>→</span></a>
         <a href="./bundles.html" class="mobile-nav-link"><span>Bundles &amp; Deals</span> <span class="nav-pill-tag">PS5 + Chair</span></a>
         <a href="./rig-finder.html" class="mobile-nav-link">Rig Finder <span>→</span></a>
+        <a href="https://re-buy.in/" target="_blank" rel="noopener" class="mobile-nav-link nav-refurb-highlight" style="margin-left:0; padding:11px 14px !important; border-radius:12px !important;"><span>Refurbished</span> <span class="refurb-badge">RE-BUY ↗</span></a>
       </div>
       <div>
         <div class="mobile-nav-section-title">Shop By Category</div>

@@ -146,7 +146,7 @@ export const MEGA_MENU_GROUPS = [
     title: 'Consoles & Peripherals',
     items: [
       { label: 'Consoles (PS5)', count: 2, category: 'consoles', badge: 'Bundle' },
-      { label: 'Gaming Chairs', count: 1, category: 'gaming-chairs' },
+      { label: 'ISGL Gaming Chair', count: null, href: './chair.html', badge: 'ISGL' },
       { label: 'Keyboards', count: 21, category: 'keyboards' },
       { label: 'Browse Full Catalog', count: null, href: './catalog.html', badge: 'All' },
       { label: 'Shop Refurbished (Re-Buy) ↗', count: null, external: 'https://re-buy.in/' }

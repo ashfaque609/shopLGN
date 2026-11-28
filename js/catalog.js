@@ -4,15 +4,120 @@
    multi-brand filtering, price ranges, Grid/List toggle & shared Cart
    ========================================================================== */
 
-import { CATEGORIES, MEGA_MENU_GROUPS, PRODUCTS } from './data.js';
+import { CATEGORIES, MEGA_MENU_GROUPS, PRODUCTS } from './data.js?v=3';
+
+const FLAGSHIP_CATEGORY_SHOWCASE = [
+  {
+    id: 'all',
+    tabLabel: 'All',
+    count: PRODUCTS.length,
+    eyebrow: 'Complete Hardware Lineup · All Categories',
+    title: 'Flagship PC Hardware & Gaming Gear',
+    subtitle: 'Factory-sealed RTX 50-series GPUs, unlocked CPUs, high-clock DDR5 RAM, PS5-ready NVMe SSDs, esports monitors & gaming laptops — all backed by official India warranty.',
+    productId: 'msi-rtx-5090',
+    image: './public/images/hero-rig.jpg',
+    fullBleed: true,
+    telemetry: '24 FEATURED · 500+ STORE SKUs · INSURED',
+    specs: ['RTX 50 Series GPUs', 'AM5 & 14th Gen CPUs', 'DDR5 & Gen 4 NVMe', '₹500 / ₹1,000 Auto Off'],
+    accent: 'cyan'
+  },
+  {
+    id: 'gpus',
+    tabLabel: 'Graphics Cards',
+    count: 111,
+    eyebrow: 'Market Flagship · GeForce RTX 50 Series',
+    title: 'MSI GeForce RTX 5090 Gaming Trio OC',
+    subtitle: 'The undisputed 4K ray-tracing & AI powerhouse — 32GB next-gen GDDR7 memory, TRI FROZR 4 triple-fan thermals, and full DLSS 4 Multi-Frame Generation.',
+    productId: 'msi-rtx-5090',
+    image: './public/images/flagship-gpu-banner.jpg',
+    fullBleed: true,
+    telemetry: '32GB GDDR7 · PCIe 5.0 · 4K ULTRA',
+    specs: ['32GB GDDR7', 'TRI FROZR 4 Cooling', 'DLSS 4 & Ray Tracing', '3 Yr MSI India'],
+    accent: 'cyan'
+  },
+  {
+    id: 'processors',
+    tabLabel: 'Processors',
+    count: 37,
+    eyebrow: 'Market Flagship · Desktop Gaming Silicon',
+    title: 'Intel Core i7-14700K & Ryzen AM5',
+    subtitle: 'Blistering single-core esports frame pacing meets unlocked 20-core multi-threaded power for 240Hz competitive gaming, streaming, and 4K editing.',
+    productId: 'intel-i7-14700k',
+    image: './public/images/flagship-cpu-banner.jpg',
+    fullBleed: true,
+    telemetry: '20-CORE · 5.6GHz BOOST · UNLOCKED',
+    specs: ['20 Cores / 28 Threads', 'Up to 5.6GHz Turbo', 'AM5 & LGA1700 In Stock', '3 Yr Official India'],
+    accent: 'cyan'
+  },
+  {
+    id: 'rams',
+    tabLabel: 'RAMs',
+    count: 75,
+    eyebrow: 'Market Flagship · High-Clock DDR5 Memory',
+    title: 'Corsair Vengeance & Kingston FURY DDR5',
+    subtitle: 'Hand-sorted high-bandwidth 5600MHz DDR5 modules with onboard PMIC voltage regulation and Intel XMP 3.0 / AMD EXPO tuning for stutter-free frame times.',
+    productId: 'corsair-vengeance-32gb-ddr5',
+    image: './public/images/flagship-ram-banner.jpg',
+    fullBleed: true,
+    telemetry: '32GB DDR5 · 5600MHz · XMP 3.0',
+    specs: ['32GB DDR5 5600MHz', 'On-Die ECC Stability', 'Aluminum Heatspreader', 'Lifetime Warranty'],
+    accent: 'cyan'
+  },
+  {
+    id: 'ssds',
+    tabLabel: 'SSDs',
+    count: 36,
+    eyebrow: 'Market Flagship · PCIe Gen 4.0 NVMe',
+    title: 'SanDisk Optimus GX PRO 850P NVMe',
+    subtitle: 'Officially PS5-certified & PC-ready NVMe storage with an integrated CNC aluminum heatsink delivering zero-throttle 7,300 MB/s read speeds.',
+    productId: 'sandisk-optimus-gx-pro',
+    image: './public/images/flagship-ssd-banner.jpg',
+    fullBleed: true,
+    telemetry: '7300 MB/s · GEN 4.0 · HEATSINK',
+    specs: ['Up to 7,300 MB/s', 'Integrated Heatsink', 'PS5 & PC Certified', '5 Yr SanDisk Warranty'],
+    accent: 'cyan'
+  },
+  {
+    id: 'monitors',
+    tabLabel: 'Monitors',
+    count: 56,
+    eyebrow: 'Market Flagship · Esports Display Panels',
+    title: 'AOC & LG UltraGear Fast IPS Esports',
+    subtitle: 'Tournament-calibrated Fast IPS gaming monitors with razor-sharp 180Hz motion clarity, sub-1ms response, and zero-tear Adaptive Sync.',
+    productId: 'aoc-25g42e-monitor',
+    image: './public/images/flagship-monitor-banner.jpg',
+    fullBleed: true,
+    telemetry: '180Hz FAST IPS · 0.5ms MPRT',
+    specs: ['180Hz Refresh Rate', '0.5ms MPRT Clarity', 'Borderless Fast IPS', '3 Yr Brand Warranty'],
+    accent: 'coral'
+  },
+  {
+    id: 'laptops',
+    tabLabel: 'Laptops',
+    count: 54,
+    eyebrow: 'Market Flagship · Portable Powerhouses',
+    title: '14th Gen DDR5 & RTX Gaming Laptops',
+    subtitle: 'Desktop-class frame rates packed into precision anodized aluminum chassis with DDR5 5600MHz memory, NVMe Gen 4 speed, and dual-fan cooling.',
+    productId: 'dell-pro-15-laptop',
+    image: './public/images/flagship-laptop-banner.jpg',
+    fullBleed: true,
+    telemetry: '14TH GEN · DDR5 5600 · PORTABLE',
+    specs: ['14th Gen Architecture', 'DDR5 5600MHz RAM', 'NVMe Gen 4 Storage', 'Onsite India Warranty'],
+    accent: 'cyan'
+  }
+];
 
 const params = new URLSearchParams(window.location.search);
 const initialBrand = params.get('brand');
 const initialCategory = params.get('category') || 'all';
 const initialQuery = params.get('q') || '';
+const initialSpotlight = FLAGSHIP_CATEGORY_SHOWCASE.some((c) => c.id === initialCategory)
+  ? initialCategory
+  : 'all';
 
 const state = {
   category: initialCategory,
+  spotlightCategory: initialSpotlight,
   brands: initialBrand ? [initialBrand] : [],
   priceRange: 'all',
   inStockOnly: false,
@@ -380,6 +485,7 @@ function resetFilters() {
   document.getElementById('catalogSearchInput').value = '';
   history.replaceState(null, '', './catalog.html');
   renderSidebar();
+  renderFlagshipShowcase();
   renderCatalogGrid();
 }
 
@@ -607,11 +713,166 @@ function closeNavDropdowns() {
   });
 }
 
+// ---------- Segregated Category Tabs + Hovering Flagship Showcase ----------
+function renderFlagshipShowcase() {
+  const tabsEl = document.getElementById('catalogCategoryTabs');
+  const stageEl = document.getElementById('catalogFlagshipStage');
+  if (!tabsEl || !stageEl) return;
+
+  if (FLAGSHIP_CATEGORY_SHOWCASE.some((c) => c.id === state.category)) {
+    state.spotlightCategory = state.category;
+  }
+
+  const activeItem =
+    FLAGSHIP_CATEGORY_SHOWCASE.find((c) => c.id === state.spotlightCategory) ||
+    FLAGSHIP_CATEGORY_SHOWCASE[0];
+  const product = PRODUCTS.find((p) => p.id === activeItem.productId);
+  const isFilteredToThis = state.category === activeItem.id;
+
+  tabsEl.innerHTML = FLAGSHIP_CATEGORY_SHOWCASE.map((cat) => {
+    const isSelected = cat.id === activeItem.id;
+    const isFiltered = state.category === cat.id;
+    return `
+      <button
+        type="button"
+        class="cat-flagship-tab ${isSelected ? 'active' : ''}"
+        role="tab"
+        aria-selected="${isSelected ? 'true' : 'false'}"
+        data-flagship-cat="${cat.id}"
+      >
+        <span class="cat-tab-name">${cat.tabLabel}</span>
+        <span class="cat-tab-meta">
+          <span class="cat-tab-count">${cat.count}</span>
+          ${isFiltered ? '<span class="cat-tab-live-dot" title="Active view"></span>' : ''}
+        </span>
+      </button>
+    `;
+  }).join('');
+
+  stageEl.dataset.accent = activeItem.accent;
+  stageEl.classList.toggle('is-fullbleed', Boolean(activeItem.fullBleed));
+  stageEl.innerHTML = `
+    ${
+      activeItem.fullBleed
+        ? `<div class="cat-stage-fullbleed-media" aria-hidden="true">
+            <img src="${activeItem.image}" alt="" class="cat-stage-fullbleed-img" onerror="window.__lgnFallback(this)" />
+            <div class="cat-stage-fullbleed-scrim"></div>
+          </div>`
+        : `<div class="cat-stage-ambient" aria-hidden="true"></div>
+          <div class="cat-stage-grid-bg" aria-hidden="true"></div>`
+    }
+
+    <div class="cat-stage-copy">
+      <div class="cat-stage-eyebrow">
+        <span class="cat-stage-beacon"></span>
+        <span>${activeItem.eyebrow}</span>
+      </div>
+      <h2 class="cat-stage-title">${activeItem.title}</h2>
+      <p class="cat-stage-sub">${activeItem.subtitle}</p>
+
+      <div class="cat-stage-specs">
+        ${activeItem.specs.map((s) => `<span class="cat-stage-spec-pill">${s}</span>`).join('')}
+      </div>
+
+      <div class="cat-stage-footer">
+        ${
+          product
+            ? `<div class="cat-stage-price-block">
+                <span class="cat-stage-price-lbl">Flagship In Stock</span>
+                <div class="cat-stage-price-row">
+                  <strong>${formatINR(product.price)}</strong>
+                  ${product.mrp && product.mrp > product.price ? `<span class="cat-stage-mrp">${formatINR(product.mrp)}</span>` : ''}
+                </div>
+              </div>`
+            : ''
+        }
+        <div class="cat-stage-actions">
+          ${
+            product
+              ? `<button type="button" class="btn btn-primary btn-sm btn-shimmer" data-quickview="${product.id}">
+                  Inspect Flagship →
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" data-add-cart="${product.id}">
+                  + Add to Cart
+                </button>`
+              : ''
+          }
+          ${
+            !isFilteredToThis
+              ? `<button type="button" class="cat-filter-only-link" data-flagship-cat="${activeItem.id}">
+                  Filter ${activeItem.tabLabel} ↓
+                </button>`
+              : `<span class="cat-filtered-tag">✓ Showing ${activeItem.id === 'all' ? 'All Hardware' : activeItem.tabLabel} Below</span>`
+          }
+        </div>
+      </div>
+    </div>
+
+    ${
+      activeItem.fullBleed
+        ? `<div class="cat-stage-visual cat-stage-visual-bleed" id="catStageVisual" data-quickview="${activeItem.productId}">
+            <div class="cat-stage-telemetry-chip">
+              <span class="stage-beacon"></span>
+              <span>${activeItem.telemetry}</span>
+            </div>
+          </div>`
+        : `<div class="cat-stage-visual" id="catStageVisual" data-quickview="${activeItem.productId}">
+            <div class="cat-stage-telemetry-chip">
+              <span class="stage-beacon"></span>
+              <span>${activeItem.telemetry}</span>
+            </div>
+            <div class="cat-stage-halo" aria-hidden="true"></div>
+            <div class="cat-flagship-float-wrap" id="catFlagshipFloatWrap">
+              <img
+                src="${activeItem.image}"
+                alt="${activeItem.title}"
+                class="cat-flagship-img"
+                onerror="window.__lgnFallback(this)"
+              />
+            </div>
+            <div class="cat-flagship-pedestal-shadow" aria-hidden="true"></div>
+          </div>`
+    }
+  `;
+}
+
 // ---------- Events ----------
 function bindEvents() {
   window.addEventListener('scroll', () => {
     document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 18);
   });
+
+  // 3D interactive tilt & parallax on hovering flagship product stage
+  const flagshipStage = document.getElementById('catalogFlagshipStage');
+  if (flagshipStage) {
+    flagshipStage.addEventListener('mousemove', (e) => {
+      const bleedImg = flagshipStage.querySelector('.cat-stage-fullbleed-img');
+      if (bleedImg) {
+        const rect = flagshipStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        bleedImg.style.animation = 'none';
+        bleedImg.style.transform = `scale(1.06) translate3d(${(-nx * 16).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0)`;
+        return;
+      }
+      const floatImg = flagshipStage.querySelector('.cat-flagship-img');
+      const visual = flagshipStage.querySelector('.cat-stage-visual');
+      if (!floatImg || !visual) return;
+      const rect = visual.getBoundingClientRect();
+      const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+      floatImg.style.transform = `perspective(900px) rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg) scale(1.06)`;
+    });
+    flagshipStage.addEventListener('mouseleave', () => {
+      const bleedImg = flagshipStage.querySelector('.cat-stage-fullbleed-img');
+      if (bleedImg) {
+        bleedImg.style.transform = '';
+        bleedImg.style.animation = '';
+      }
+      const floatImg = flagshipStage.querySelector('.cat-flagship-img');
+      if (floatImg) floatImg.style.transform = '';
+    });
+  }
 
   document.querySelectorAll('[data-dropdown-toggle]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -635,6 +896,7 @@ function bindEvents() {
   document.getElementById('sidebarCategories').addEventListener('change', (e) => {
     if (e.target.name === 'catFilter') {
       state.category = e.target.value;
+      renderFlagshipShowcase();
       renderCatalogGrid();
     }
   });
@@ -699,11 +961,32 @@ function bindEvents() {
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-item')) closeNavDropdowns();
 
+    const flagshipCat = e.target.closest('[data-flagship-cat]');
+    if (flagshipCat) {
+      const catId = flagshipCat.dataset.flagshipCat;
+      state.category = catId;
+      state.spotlightCategory = catId;
+      renderSidebar();
+      renderFlagshipShowcase();
+      renderCatalogGrid();
+      return;
+    }
+
+    const flagshipAll = e.target.closest('[data-flagship-all]');
+    if (flagshipAll) {
+      state.category = 'all';
+      renderSidebar();
+      renderFlagshipShowcase();
+      renderCatalogGrid();
+      return;
+    }
+
     const pickCat = e.target.closest('[data-pick-category]');
     if (pickCat) {
       closeNavDropdowns();
       state.category = pickCat.dataset.pickCategory;
       renderSidebar();
+      renderFlagshipShowcase();
       renderCatalogGrid();
       return;
     }
@@ -720,6 +1003,7 @@ function bindEvents() {
         inlineSearch.value = '';
       }
       renderSidebar();
+      renderFlagshipShowcase();
       renderCatalogGrid();
       return;
     }
@@ -779,6 +1063,7 @@ function bindEvents() {
 // ---------- Init ----------
 renderMegaMenu();
 renderSidebar();
+renderFlagshipShowcase();
 renderCatalogGrid();
 renderCart();
 bindEvents();

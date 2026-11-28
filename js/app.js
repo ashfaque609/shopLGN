@@ -155,6 +155,7 @@ function renderCategoryBento() {
         href="./catalog.html?category=${cat.id}"
         class="bento-card ${cat.span === 'wide' ? 'wide' : cat.span === 'compact' ? 'compact' : ''}"
         data-accent="${cat.accent}"
+        data-cat="${cat.id}"
       >
         <div class="bento-info">
           <div>
@@ -182,7 +183,7 @@ function renderCategoryBento() {
       secondary
         .map(
           (cat) => `
-          <a href="./catalog.html?category=${cat.id}" class="secondary-cat-link">
+          <a href="${cat.id === 'gaming-chairs' ? './chair.html' : `./catalog.html?category=${cat.id}`}" class="secondary-cat-link">
             ${cat.name} <span>${cat.count}</span>
           </a>
         `
@@ -987,13 +988,14 @@ function init() {
 // ---------- Animated Flagship Multi-Product Hero Showcase ----------
 function initHeroAnimations() {
   const frame = document.getElementById('heroFrame');
+  const showcaseWrap = document.getElementById('heroShowcaseWrap') || frame;
   if (!frame) return;
 
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const mediaLayers = Array.from(frame.querySelectorAll('.hero-media-layer'));
   const copyPanels = Array.from(frame.querySelectorAll('.hero-slide-panel'));
   const stageCallouts = Array.from(frame.querySelectorAll('.hero-stage-callout'));
-  const dockTabs = Array.from(frame.querySelectorAll('.hero-dock-tab'));
+  const dockTabs = Array.from(showcaseWrap.querySelectorAll('.hero-dock-tab'));
   const prevBtn = document.getElementById('heroPrevBtn');
   const nextBtn = document.getElementById('heroNextBtn');
 
@@ -1018,11 +1020,11 @@ function initHeroAnimations() {
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`
     },
     {
-      label: 'ISGL Ergonomics · 25% Off',
+      label: 'ISGL Official Edition',
       name: 'CellBell Transformer Chair',
-      price: '₹11,999 · Quick View →',
-      quickview: 'cellbell-transformer-chair',
-      href: null,
+      price: '₹11,999 · Full Page →',
+      quickview: null,
+      href: './chair.html',
       palette: ['168, 85, 247', '92, 212, 220'],
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/><path d="M5 11h14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4Z"/><path d="M12 17v4M8 21h8"/></svg>`
     },
@@ -1130,16 +1132,16 @@ function initHeroAnimations() {
   prevBtn?.addEventListener('click', () => goToSlide(activeSlide - 1, true));
   nextBtn?.addEventListener('click', () => goToSlide(activeSlide + 1, true));
 
-  // Pause auto-rotation cleanly on pointer hover
-  frame.addEventListener('mouseenter', () => {
+  // Pause auto-rotation cleanly on pointer hover over banner or dock
+  showcaseWrap.addEventListener('mouseenter', () => {
     isPaused = true;
-    frame.classList.add('is-paused');
+    showcaseWrap.classList.add('is-paused');
     clearTimeout(slideTimer);
   });
 
-  frame.addEventListener('mouseleave', () => {
+  showcaseWrap.addEventListener('mouseleave', () => {
     isPaused = false;
-    frame.classList.remove('is-paused');
+    showcaseWrap.classList.remove('is-paused');
     const activeTab = dockTabs[activeSlide];
     if (activeTab) resetDockProgress(activeTab);
     scheduleNextSlide();
