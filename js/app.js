@@ -349,7 +349,7 @@ function renderRigBuilder() {
       ${parts
         .map(
           (p) => `
-          <div class="rig-part-item">
+          <div class="rig-part-item interactive" data-hover-product="${p.id}" data-quickview="${p.id}">
             <div class="rig-part-thumb">
               <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
             </div>
@@ -952,6 +952,100 @@ function init() {
   renderCart();
   bindEvents();
   bindSpotlightEffect();
+  bindRigHoverPreview();
+}
+
+// ---------- Floating Hover Spec Preview Card for Rig Tier Items ----------
+let rigHoverCardEl = null;
+let rigActiveRow = null;
+
+function ensureRigHoverCard() {
+  if (!rigHoverCardEl) {
+    rigHoverCardEl = document.createElement('div');
+    rigHoverCardEl.className = 'rig-hover-popover';
+    rigHoverCardEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(rigHoverCardEl);
+  }
+  return rigHoverCardEl;
+}
+
+function showRigHoverCard(rowEl, productId) {
+  const p = PRODUCTS.find((item) => item.id === productId);
+  if (!p) return;
+
+  const card = ensureRigHoverCard();
+  const savePct = getDiscountPercent(p.price, p.mrp);
+
+  card.innerHTML = `
+    <div class="rig-hover-stage">
+      <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
+    </div>
+    <div class="rig-hover-info">
+      <div class="product-meta-row">
+        <span class="product-brand">${p.brand} · ${p.categoryLabel}</span>
+        <span class="product-rating">★ ${p.rating.toFixed(1)}</span>
+      </div>
+      <div class="rig-hover-title">${p.name}</div>
+      <div class="rig-hover-summary">${p.summary}</div>
+      <div class="spec-row">
+        ${p.specs.map((s) => `<span class="spec-chip">${s}</span>`).join('')}
+      </div>
+      <div class="rig-hover-warranty">✓ ${p.warranty}</div>
+      <div class="rig-hover-price-row">
+        <span class="mono" style="font-weight:700; font-size:1rem; color:var(--ink-primary);">${formatINR(p.price)}</span>
+        ${savePct > 0 ? `<span class="price-mrp">${formatINR(p.mrp)}</span><span class="price-save">-${savePct}%</span>` : ''}
+      </div>
+    </div>
+  `;
+
+  if (rigActiveRow && rigActiveRow !== rowEl) rigActiveRow.classList.remove('hovered');
+  rigActiveRow = rowEl;
+  rowEl.classList.add('hovered');
+  card.classList.add('visible');
+
+  const rect = rowEl.getBoundingClientRect();
+  const cardW = card.offsetWidth || 440;
+  const cardH = card.offsetHeight || 220;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  let left;
+  let top;
+  if (vw - rect.right >= cardW + 24) {
+    left = rect.right + 16;
+    top = rect.top + rect.height / 2 - cardH / 2;
+  } else {
+    left = Math.max(12, Math.min(vw - cardW - 12, rect.left + (rect.width - cardW) / 2));
+    top = rect.top - cardH - 12;
+    if (top < 76) top = rect.bottom + 12;
+  }
+  top = Math.max(80, Math.min(vh - cardH - 14, top));
+  card.style.left = `${Math.round(left)}px`;
+  card.style.top = `${Math.round(top)}px`;
+}
+
+function hideRigHoverCard() {
+  if (rigHoverCardEl) rigHoverCardEl.classList.remove('visible');
+  if (rigActiveRow) {
+    rigActiveRow.classList.remove('hovered');
+    rigActiveRow = null;
+  }
+}
+
+function bindRigHoverPreview() {
+  const container = document.getElementById('rigTierContent');
+  if (!container) return;
+  container.addEventListener('mouseover', (e) => {
+    const row = e.target.closest('[data-hover-product]');
+    if (row && row !== rigActiveRow) showRigHoverCard(row, row.dataset.hoverProduct);
+  });
+  container.addEventListener('mouseout', (e) => {
+    const row = e.target.closest('[data-hover-product]');
+    if (!row) return;
+    const to = e.relatedTarget;
+    if (!to || (!row.contains(to) && !to.closest?.('[data-hover-product]'))) hideRigHoverCard();
+  });
+  window.addEventListener('scroll', hideRigHoverCard, { passive: true });
 }
 
 init();

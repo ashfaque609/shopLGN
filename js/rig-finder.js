@@ -169,7 +169,7 @@ function renderRigBuilder() {
         .map((p) => {
           const isIncluded = !state.excludedIds.has(p.id);
           return `
-            <label class="rig-part-item interactive ${isIncluded ? '' : 'excluded'}">
+            <label class="rig-part-item interactive ${isIncluded ? '' : 'excluded'}" data-hover-product="${p.id}">
               <input
                 type="checkbox"
                 class="rig-part-check"
@@ -522,8 +522,124 @@ function bindEvents() {
     } else if (e.key === 'Escape') {
       closeAllOverlays();
       closeNavDropdowns();
+      hideRigHoverCard();
     }
   });
+
+  bindRigHoverPreview();
+}
+
+// ---------- Floating Hover Spec Preview Card ----------
+let hoverCardEl = null;
+let activeHoverRow = null;
+
+function ensureHoverCard() {
+  if (!hoverCardEl) {
+    hoverCardEl = document.createElement('div');
+    hoverCardEl.className = 'rig-hover-popover';
+    hoverCardEl.setAttribute('role', 'tooltip');
+    document.body.appendChild(hoverCardEl);
+  }
+  return hoverCardEl;
+}
+
+function showRigHoverCard(rowEl, productId) {
+  const p = PRODUCTS.find((item) => item.id === productId);
+  if (!p) return;
+
+  const card = ensureHoverCard();
+  const savePct = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+
+  card.innerHTML = `
+    <div class="rig-hover-stage">
+      <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
+    </div>
+    <div class="rig-hover-info">
+      <div class="product-meta-row">
+        <span class="product-brand">${p.brand} · ${p.categoryLabel}</span>
+        <span class="product-rating">★ ${p.rating.toFixed(1)}</span>
+      </div>
+      <div class="rig-hover-title">${p.name}</div>
+      <div class="rig-hover-summary">${p.summary}</div>
+      <div class="spec-row">
+        ${p.specs.map((s) => `<span class="spec-chip">${s}</span>`).join('')}
+      </div>
+      <div class="rig-hover-warranty">✓ ${p.warranty}</div>
+      <div class="rig-hover-price-row">
+        <span class="mono" style="font-weight:700; font-size:1rem; color:var(--ink-primary);">${formatINR(p.price)}</span>
+        ${savePct > 0 ? `<span class="price-mrp">${formatINR(p.mrp)}</span><span class="price-save">-${savePct}%</span>` : ''}
+      </div>
+    </div>
+  `;
+
+  if (activeHoverRow && activeHoverRow !== rowEl) {
+    activeHoverRow.classList.remove('hovered');
+  }
+  activeHoverRow = rowEl;
+  rowEl.classList.add('hovered');
+
+  card.classList.add('visible');
+
+  // Position smartly to the right of the hovered row (or above/below if narrow viewport)
+  const rect = rowEl.getBoundingClientRect();
+  const cardW = card.offsetWidth || 440;
+  const cardH = card.offsetHeight || 220;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  let left;
+  let top;
+
+  if (vw - rect.right >= cardW + 24) {
+    // Plenty of room to the right (desktop 2-column layout)
+    left = rect.right + 16;
+    top = rect.top + rect.height / 2 - cardH / 2;
+  } else {
+    // Center horizontally above the row (or below if near top)
+    left = Math.max(12, Math.min(vw - cardW - 12, rect.left + (rect.width - cardW) / 2));
+    top = rect.top - cardH - 12;
+    if (top < 76) {
+      top = rect.bottom + 12;
+    }
+  }
+
+  top = Math.max(80, Math.min(vh - cardH - 14, top));
+  card.style.left = `${Math.round(left)}px`;
+  card.style.top = `${Math.round(top)}px`;
+}
+
+function hideRigHoverCard() {
+  if (hoverCardEl) hoverCardEl.classList.remove('visible');
+  if (activeHoverRow) {
+    activeHoverRow.classList.remove('hovered');
+    activeHoverRow = null;
+  }
+}
+
+function bindRigHoverPreview() {
+  const container = document.getElementById('rigTierContent');
+  if (!container) return;
+
+  container.addEventListener('mouseover', (e) => {
+    const row = e.target.closest('[data-hover-product]');
+    if (!row) return;
+    if (row !== activeHoverRow) {
+      showRigHoverCard(row, row.dataset.hoverProduct);
+    }
+  });
+
+  container.addEventListener('mouseout', (e) => {
+    const row = e.target.closest('[data-hover-product]');
+    if (!row) return;
+    const to = e.relatedTarget;
+    if (!to || !row.contains(to)) {
+      if (!to || !to.closest?.('[data-hover-product]')) {
+        hideRigHoverCard();
+      }
+    }
+  });
+
+  window.addEventListener('scroll', hideRigHoverCard, { passive: true });
 }
 
 renderMegaMenu();
