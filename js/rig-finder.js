@@ -132,6 +132,19 @@ function renderMegaMenu() {
   grid.innerHTML = colsHtml + spotlightHtml;
 }
 
+function groupRigParts(parts) {
+  const sections = [
+    { key: 'core', title: 'Core Build', cats: ['gpus', 'processors', 'motherboards', 'consoles', 'smps', 'laptops'], items: [] },
+    { key: 'memory', title: 'Memory & Storage', cats: ['rams', 'ssds'], items: [] },
+    { key: 'peripherals', title: 'Peripherals & Setup', cats: ['monitors', 'keyboards', 'gaming-chairs'], items: [] }
+  ];
+  parts.forEach((p) => {
+    const bucket = sections.find((s) => s.cats.includes(p.category)) || sections[0];
+    bucket.items.push(p);
+  });
+  return sections.filter((s) => s.items.length > 0);
+}
+
 // ---------- Interactive Rig Builder ----------
 function renderRigBuilder() {
   const tabsEl = document.getElementById('rigTierTabs');
@@ -157,6 +170,7 @@ function renderRigBuilder() {
     .map((id) => PRODUCTS.find((p) => p.id === id))
     .filter(Boolean);
 
+  const grouped = groupRigParts(allParts);
   const selectedParts = allParts.filter((p) => !state.excludedIds.has(p.id));
   const subtotal = selectedParts.reduce((sum, p) => sum + p.price, 0);
   const autoDiscount = calculateTierDiscount(subtotal);
@@ -165,28 +179,42 @@ function renderRigBuilder() {
 
   bodyEl.innerHTML = `
     <div class="rig-parts-list">
-      ${allParts
-        .map((p) => {
-          const isIncluded = !state.excludedIds.has(p.id);
-          return `
-            <label class="rig-part-item interactive ${isIncluded ? '' : 'excluded'}" data-hover-product="${p.id}">
-              <input
-                type="checkbox"
-                class="rig-part-check"
-                data-toggle-part="${p.id}"
-                ${isIncluded ? 'checked' : ''}
-              />
-              <div class="rig-part-thumb">
-                <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
-              </div>
-              <div class="rig-part-info">
-                <div class="rig-part-cat">${p.categoryLabel} · ${p.brand}</div>
-                <div class="rig-part-name">${p.name}</div>
-              </div>
-              <div class="rig-part-price">${formatINR(p.price)}</div>
-            </label>
-          `;
-        })
+      ${grouped
+        .map(
+          (sec) => `
+          <div class="rig-part-group">
+            <div class="rig-part-group-head">
+              <span class="rig-part-group-title">${sec.title}</span>
+              <span class="rig-part-group-count">${sec.items.length} ${sec.items.length === 1 ? 'Item' : 'Items'}</span>
+            </div>
+            <div class="rig-part-group-items">
+              ${sec.items
+                .map((p) => {
+                  const isIncluded = !state.excludedIds.has(p.id);
+                  return `
+                    <label class="rig-part-item interactive ${isIncluded ? '' : 'excluded'}" data-hover-product="${p.id}">
+                      <input
+                        type="checkbox"
+                        class="rig-part-check"
+                        data-toggle-part="${p.id}"
+                        ${isIncluded ? 'checked' : ''}
+                      />
+                      <div class="rig-part-thumb">
+                        <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
+                      </div>
+                      <div class="rig-part-info">
+                        <div class="rig-part-cat">${p.categoryLabel} · ${p.brand}</div>
+                        <div class="rig-part-name">${p.name}</div>
+                      </div>
+                      <div class="rig-part-price">${formatINR(p.price)}</div>
+                    </label>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `
+        )
         .join('')}
     </div>
 
@@ -566,7 +594,7 @@ function showRigHoverCard(rowEl, productId) {
       </div>
       <div class="rig-hover-warranty">✓ ${p.warranty}</div>
       <div class="rig-hover-price-row">
-        <span class="mono" style="font-weight:700; font-size:1rem; color:var(--ink-primary);">${formatINR(p.price)}</span>
+        <span class="rig-hover-price-main">${formatINR(p.price)}</span>
         ${savePct > 0 ? `<span class="price-mrp">${formatINR(p.mrp)}</span><span class="price-save">-${savePct}%</span>` : ''}
       </div>
     </div>
@@ -580,30 +608,29 @@ function showRigHoverCard(rowEl, productId) {
 
   card.classList.add('visible');
 
-  // Position smartly to the right of the hovered row (or above/below if narrow viewport)
+  // Position smartly to the right of the hovered row (clamped cleanly inside viewport)
   const rect = rowEl.getBoundingClientRect();
-  const cardW = card.offsetWidth || 440;
-  const cardH = card.offsetHeight || 220;
+  const cardW = card.offsetWidth || 660;
+  const cardH = card.offsetHeight || 340;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
   let left;
   let top;
 
-  if (vw - rect.right >= cardW + 24) {
-    // Plenty of room to the right (desktop 2-column layout)
-    left = rect.right + 16;
+  if (vw >= 960) {
+    left = Math.min(rect.right + 16, vw - cardW - 18);
     top = rect.top + rect.height / 2 - cardH / 2;
   } else {
-    // Center horizontally above the row (or below if near top)
-    left = Math.max(12, Math.min(vw - cardW - 12, rect.left + (rect.width - cardW) / 2));
+    left = Math.max(14, Math.min(vw - cardW - 14, rect.left + (rect.width - cardW) / 2));
     top = rect.top - cardH - 12;
     if (top < 76) {
       top = rect.bottom + 12;
     }
   }
 
-  top = Math.max(80, Math.min(vh - cardH - 14, top));
+  left = Math.max(14, Math.min(vw - cardW - 14, left));
+  top = Math.max(80, Math.min(vh - cardH - 16, top));
   card.style.left = `${Math.round(left)}px`;
   card.style.top = `${Math.round(top)}px`;
 }
@@ -646,3 +673,9 @@ renderMegaMenu();
 renderRigBuilder();
 renderCart();
 bindEvents();
+
+// Sync cart when updated by Gear Advisor chatbot
+window.addEventListener('lgn:cart-updated', () => {
+  state.cart = loadCart();
+  renderCart();
+});

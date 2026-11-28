@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    (function(){try{var t=localStorage.getItem('lgn_theme_v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
@@ -21,7 +24,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="./index.html" class="brand-logo" aria-label="Shop Lets Game Now Home">
-        <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" /><span class="brand-shop-tag">SHOP</span>
+        <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" />
       </a>
 
       <nav class="main-nav" aria-label="Primary">
@@ -82,6 +85,10 @@
             <span class="search-label">Search GPUs, PS5...</span>
           </span>
           <span class="kbd">⌘K</span>
+        </button>
+
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
 
         <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Open shopping cart">
@@ -219,7 +226,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="./index.html" class="brand-logo" aria-label="Shop Lets Game Now">
-            <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" /><span class="brand-shop-tag">SHOP</span>
+            <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" />
           </a>
           <p>Official gaming hardware &amp; esports gear destination of Let's Game Now.</p>
           <div class="footer-contact-line">Tel: (+91) 9123754208 · Mon–Sat 10 AM–7 PM IST</div>
@@ -273,7 +280,7 @@
   <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
     <div class="mobile-nav-head">
       <a href="./index.html" class="brand-logo" aria-label="Shop Lets Game Now">
-        <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" /><span class="brand-shop-tag">SHOP</span>
+        <img src="./public/images/lgn-logo.png" alt="Let's Game Now" class="brand-logo-img" />
       </a>
       <button class="modal-close" style="position:static;" id="closeMobileNavBtn" type="button" aria-label="Close menu">✕</button>
     </div>
@@ -337,5 +344,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="./js/catalog.js"></script>
+  <script type="module" src="./js/theme.js"></script>
+  <script type="module" src="./js/chatbot.js"></script>
 </body>
 </html>

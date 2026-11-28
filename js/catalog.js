@@ -782,3 +782,9 @@ renderSidebar();
 renderCatalogGrid();
 renderCart();
 bindEvents();
+
+// Sync cart when updated by Gear Advisor chatbot
+window.addEventListener('lgn:cart-updated', () => {
+  state.cart = loadCart();
+  renderCart();
+});

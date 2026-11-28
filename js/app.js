@@ -10,7 +10,7 @@ import {
   BRANDS,
   REVIEWS,
   FAQS
-} from './data.js';
+} from './data.js?v=3';
 
 // ---------- State ----------
 const state = {
@@ -321,6 +321,19 @@ function renderProducts() {
     .join('');
 }
 
+function groupRigParts(parts) {
+  const sections = [
+    { key: 'core', title: 'Core Build', cats: ['gpus', 'processors', 'motherboards', 'consoles', 'smps', 'laptops'], items: [] },
+    { key: 'memory', title: 'Memory & Storage', cats: ['rams', 'ssds'], items: [] },
+    { key: 'peripherals', title: 'Peripherals & Setup', cats: ['monitors', 'keyboards', 'gaming-chairs'], items: [] }
+  ];
+  parts.forEach((p) => {
+    const bucket = sections.find((s) => s.cats.includes(p.category)) || sections[0];
+    bucket.items.push(p);
+  });
+  return sections.filter((s) => s.items.length > 0);
+}
+
 // ---------- Render: Interactive Rig Tier Builder ----------
 function renderRigBuilder() {
   const tabsEl = document.getElementById('rigTierTabs');
@@ -340,24 +353,39 @@ function renderRigBuilder() {
     .map((id) => PRODUCTS.find((p) => p.id === id))
     .filter(Boolean);
 
+  const grouped = groupRigParts(parts);
   const subtotal = parts.reduce((sum, p) => sum + p.price, 0);
   const autoDiscount = calculateTierDiscount(subtotal);
   const grandTotal = subtotal - autoDiscount;
 
   bodyEl.innerHTML = `
     <div class="rig-parts-list">
-      ${parts
+      ${grouped
         .map(
-          (p) => `
-          <div class="rig-part-item interactive" data-hover-product="${p.id}" data-quickview="${p.id}">
-            <div class="rig-part-thumb">
-              <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
+          (sec) => `
+          <div class="rig-part-group">
+            <div class="rig-part-group-head">
+              <span class="rig-part-group-title">${sec.title}</span>
+              <span class="rig-part-group-count">${sec.items.length} ${sec.items.length === 1 ? 'Item' : 'Items'}</span>
             </div>
-            <div class="rig-part-info">
-              <div class="rig-part-cat">${p.categoryLabel} · ${p.brand}</div>
-              <div class="rig-part-name">${p.name}</div>
+            <div class="rig-part-group-items">
+              ${sec.items
+                .map(
+                  (p) => `
+                  <div class="rig-part-item interactive" data-hover-product="${p.id}" data-quickview="${p.id}">
+                    <div class="rig-part-thumb">
+                      <img src="${p.image}" alt="${p.name}" onerror="window.__lgnFallback(this)" />
+                    </div>
+                    <div class="rig-part-info">
+                      <div class="rig-part-cat">${p.categoryLabel} · ${p.brand}</div>
+                      <div class="rig-part-name">${p.name}</div>
+                    </div>
+                    <div class="rig-part-price">${formatINR(p.price)}</div>
+                  </div>
+                `
+                )
+                .join('')}
             </div>
-            <div class="rig-part-price">${formatINR(p.price)}</div>
           </div>
         `
         )
@@ -420,8 +448,8 @@ function renderRigBuilder() {
 function renderBrands() {
   document.getElementById('brandsGrid').innerHTML = BRANDS.map(
     (b) => `
-      <a href="./catalog.html?brand=${encodeURIComponent(b.filterBrand)}" class="brand-tile" title="Shop ${b.name} Hardware">
-        <strong>${b.name}</strong>
+      <a href="./catalog.html?brand=${encodeURIComponent(b.filterBrand)}" class="brand-tile" title="Shop ${b.name} Hardware" aria-label="Shop ${b.name} ${b.tagline}">
+        <div class="brand-icon-wrap">${b.svg || `<strong>${b.name}</strong>`}</div>
         <span>${b.tagline}</span>
       </a>
     `
@@ -953,6 +981,310 @@ function init() {
   bindEvents();
   bindSpotlightEffect();
   bindRigHoverPreview();
+  initHeroAnimations();
+}
+
+// ---------- Animated Flagship Multi-Product Hero Showcase ----------
+function initHeroAnimations() {
+  const frame = document.getElementById('heroFrame');
+  if (!frame) return;
+
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const mediaLayers = Array.from(frame.querySelectorAll('.hero-media-layer'));
+  const copyPanels = Array.from(frame.querySelectorAll('.hero-slide-panel'));
+  const stageCallouts = Array.from(frame.querySelectorAll('.hero-stage-callout'));
+  const dockTabs = Array.from(frame.querySelectorAll('.hero-dock-tab'));
+  const prevBtn = document.getElementById('heroPrevBtn');
+  const nextBtn = document.getElementById('heroNextBtn');
+
+  // Telemetry metadata per flagship slide
+  const TELEMETRY_SLIDES = [
+    {
+      label: 'Flagship In Stock',
+      name: 'MSI RTX 5090 Trio OC · 32GB',
+      price: '₹9,65,500 · Quick View →',
+      quickview: 'msi-rtx-5090',
+      href: null,
+      palette: ['92, 212, 220', '220, 92, 92'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`
+    },
+    {
+      label: 'Combo Bonus · Free Chair',
+      name: 'PS5 1TB + CellBell Chair',
+      price: '₹64,999 · View Bundle →',
+      quickview: null,
+      href: './bundles.html?bundle=ps5-chair',
+      palette: ['249, 115, 22', '220, 92, 92'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>`
+    },
+    {
+      label: 'ISGL Ergonomics · 25% Off',
+      name: 'CellBell Transformer Chair',
+      price: '₹11,999 · Quick View →',
+      quickview: 'cellbell-transformer-chair',
+      href: null,
+      palette: ['168, 85, 247', '92, 212, 220'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6"/><path d="M5 11h14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4Z"/><path d="M12 17v4M8 21h8"/></svg>`
+    },
+    {
+      label: '54 Laptops In Catalog',
+      name: 'RTX & DDR5 Pro Laptops',
+      price: 'From ₹65,990 · Shop All →',
+      quickview: null,
+      href: './catalog.html?category=laptops',
+      palette: ['92, 212, 220', '168, 85, 247'],
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`
+    }
+  ];
+
+  const telemetryBtn = document.getElementById('heroTelemetryBtn');
+  const telemetryIcon = document.getElementById('heroTelemetryIcon');
+  const telemetryLabel = document.getElementById('heroTelemetryLabel');
+  const telemetryName = document.getElementById('heroTelemetryName');
+  const telemetryPrice = document.getElementById('heroTelemetryPrice');
+
+  let activeSlide = 0;
+  let slideTimer = null;
+  let isPaused = false;
+  const SLIDE_DURATION = 7000;
+  let currentPalette = TELEMETRY_SLIDES[0].palette;
+
+  function syncTelemetry(idx) {
+    const t = TELEMETRY_SLIDES[idx];
+    if (!telemetryBtn || !t) return;
+    if (telemetryIcon) telemetryIcon.innerHTML = t.icon;
+    if (telemetryLabel) telemetryLabel.textContent = t.label;
+    if (telemetryName) telemetryName.textContent = t.name;
+    if (telemetryPrice) telemetryPrice.textContent = t.price;
+    if (t.quickview) {
+      telemetryBtn.dataset.quickview = t.quickview;
+      delete telemetryBtn.dataset.href;
+    } else {
+      delete telemetryBtn.dataset.quickview;
+      telemetryBtn.dataset.href = t.href || './catalog.html';
+    }
+  }
+
+  if (telemetryBtn) {
+    telemetryBtn.addEventListener('click', () => {
+      if (!telemetryBtn.dataset.quickview && telemetryBtn.dataset.href) {
+        window.location.href = telemetryBtn.dataset.href;
+      }
+    });
+  }
+
+  function resetDockProgress(tab) {
+    const fill = tab.querySelector('.hero-dock-progress-fill');
+    if (!fill) return;
+    fill.style.animation = 'none';
+    // Force reflow so the 7s progress bar restarts cleanly
+    void fill.offsetWidth;
+    fill.style.animation = '';
+  }
+
+  function goToSlide(idx, restartTimer = true) {
+    const total = mediaLayers.length;
+    if (!total) return;
+    activeSlide = ((idx % total) + total) % total;
+    frame.dataset.activeSlide = String(activeSlide);
+    currentPalette = TELEMETRY_SLIDES[activeSlide].palette;
+
+    mediaLayers.forEach((el, i) => {
+      const img = el.querySelector('.hero-bg-image');
+      if (img) {
+        img.style.transform = '';
+        img.style.animation = '';
+      }
+      el.classList.toggle('active', i === activeSlide);
+    });
+    copyPanels.forEach((el, i) => el.classList.toggle('active', i === activeSlide));
+    stageCallouts.forEach((el, i) => el.classList.toggle('active', i === activeSlide));
+    dockTabs.forEach((tab, i) => {
+      const isNowActive = i === activeSlide;
+      tab.classList.toggle('active', isNowActive);
+      tab.setAttribute('aria-selected', isNowActive ? 'true' : 'false');
+      if (isNowActive) resetDockProgress(tab);
+    });
+
+    syncTelemetry(activeSlide);
+
+    if (restartTimer) scheduleNextSlide();
+  }
+
+  function scheduleNextSlide() {
+    clearTimeout(slideTimer);
+    if (prefersReduced || isPaused) return;
+    slideTimer = setTimeout(() => {
+      goToSlide(activeSlide + 1, true);
+    }, SLIDE_DURATION);
+  }
+
+  // Dock tab clicks + Prev/Next arrows
+  dockTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = Number(tab.dataset.goSlide);
+      if (!Number.isNaN(target)) goToSlide(target, true);
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => goToSlide(activeSlide - 1, true));
+  nextBtn?.addEventListener('click', () => goToSlide(activeSlide + 1, true));
+
+  // Pause auto-rotation cleanly on pointer hover
+  frame.addEventListener('mouseenter', () => {
+    isPaused = true;
+    frame.classList.add('is-paused');
+    clearTimeout(slideTimer);
+  });
+
+  frame.addEventListener('mouseleave', () => {
+    isPaused = false;
+    frame.classList.remove('is-paused');
+    const activeTab = dockTabs[activeSlide];
+    if (activeTab) resetDockProgress(activeTab);
+    scheduleNextSlide();
+  });
+
+  // Slide 2 Interactive Chair Recline Angle Animator (90° / 120° / 160° / 180°)
+  const angleBar = document.getElementById('heroChairAngles');
+  const chairHud = document.getElementById('heroChairHud');
+  const chairDeg = document.getElementById('heroChairDeg');
+  const chairMode = document.getElementById('heroChairMode');
+  const anglePills = angleBar ? Array.from(angleBar.querySelectorAll('[data-chair-angle]')) : [];
+  let activeAngleIdx = 0;
+  let userPickedAngle = false;
+
+  function setChairAngle(idx) {
+    if (!anglePills.length) return;
+    activeAngleIdx = idx % anglePills.length;
+    const pill = anglePills[activeAngleIdx];
+    const angle = pill.dataset.chairAngle;
+    const mode = pill.dataset.chairMode;
+
+    anglePills.forEach((btn, i) => btn.classList.toggle('active', i === activeAngleIdx));
+    if (chairHud) chairHud.dataset.angle = angle;
+    if (chairDeg) chairDeg.textContent = `${angle}°`;
+    if (chairMode) chairMode.textContent = mode;
+  }
+
+  anglePills.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      userPickedAngle = true;
+      setChairAngle(i);
+    });
+  });
+
+  if (!prefersReduced && anglePills.length) {
+    setInterval(() => {
+      if (activeSlide === 2 && !userPickedAngle) {
+        setChairAngle(activeAngleIdx + 1);
+      }
+    }, 2100);
+  }
+
+  // Start slide timer
+  syncTelemetry(0);
+  scheduleNextSlide();
+
+  if (prefersReduced) return;
+
+  // 1. Kinetic Headline Accent Word Flip (Slide 0)
+  const wordEl = document.getElementById('heroRotatingWord');
+  if (wordEl) {
+    const words = ['DOMINATE.', 'OUTPLAY.', 'CONQUER.', 'LEVEL UP.'];
+    let idx = 0;
+    setInterval(() => {
+      if (activeSlide !== 0) return;
+      wordEl.classList.add('flipping');
+      setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        wordEl.textContent = words[idx];
+        wordEl.classList.remove('flipping');
+      }, 280);
+    }, 3200);
+  }
+
+  // 2. Smooth 3D Interactive Mouse Parallax on Active Flagship Product Stage
+  frame.addEventListener('mousemove', (e) => {
+    const activeLayer = mediaLayers[activeSlide];
+    const bgImg = activeLayer?.querySelector('.hero-bg-image');
+    if (!bgImg) return;
+    const r = frame.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    bgImg.style.animation = 'none';
+    bgImg.style.transform = `scale(1.06) translate3d(${(-nx * 18).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0) rotateY(${(nx * 2.4).toFixed(2)}deg)`;
+  });
+
+  frame.addEventListener('mouseleave', () => {
+    mediaLayers.forEach((layer) => {
+      const bgImg = layer.querySelector('.hero-bg-image');
+      if (bgImg) {
+        bgImg.style.transform = '';
+        bgImg.style.animation = '';
+      }
+    });
+  });
+
+  // 3. Lightweight Adaptive Ambient Particle Field (tints to active flagship slide)
+  const canvas = document.getElementById('heroParticles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  const particles = [];
+  const COUNT = 28;
+
+  function resize() {
+    const rect = frame.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width;
+    h = rect.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1.2 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -(0.18 + Math.random() * 0.42),
+      alpha: 0.24 + Math.random() * 0.52,
+      accentSlot: i % 4 === 0 ? 1 : 0
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -10) {
+        p.y = h + 10;
+        p.x = Math.random() * w;
+      }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+
+      const rgb = currentPalette[p.accentSlot] || '92, 212, 220';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+      ctx.shadowColor = `rgba(${rgb}, 0.8)`;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 // ---------- Floating Hover Spec Preview Card for Rig Tier Items ----------
@@ -992,7 +1324,7 @@ function showRigHoverCard(rowEl, productId) {
       </div>
       <div class="rig-hover-warranty">✓ ${p.warranty}</div>
       <div class="rig-hover-price-row">
-        <span class="mono" style="font-weight:700; font-size:1rem; color:var(--ink-primary);">${formatINR(p.price)}</span>
+        <span class="rig-hover-price-main">${formatINR(p.price)}</span>
         ${savePct > 0 ? `<span class="price-mrp">${formatINR(p.mrp)}</span><span class="price-save">-${savePct}%</span>` : ''}
       </div>
     </div>
@@ -1004,22 +1336,23 @@ function showRigHoverCard(rowEl, productId) {
   card.classList.add('visible');
 
   const rect = rowEl.getBoundingClientRect();
-  const cardW = card.offsetWidth || 440;
-  const cardH = card.offsetHeight || 220;
+  const cardW = card.offsetWidth || 660;
+  const cardH = card.offsetHeight || 340;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
   let left;
   let top;
-  if (vw - rect.right >= cardW + 24) {
-    left = rect.right + 16;
+  if (vw >= 960) {
+    left = Math.min(rect.right + 16, vw - cardW - 18);
     top = rect.top + rect.height / 2 - cardH / 2;
   } else {
-    left = Math.max(12, Math.min(vw - cardW - 12, rect.left + (rect.width - cardW) / 2));
+    left = Math.max(14, Math.min(vw - cardW - 14, rect.left + (rect.width - cardW) / 2));
     top = rect.top - cardH - 12;
     if (top < 76) top = rect.bottom + 12;
   }
-  top = Math.max(80, Math.min(vh - cardH - 14, top));
+  left = Math.max(14, Math.min(vw - cardW - 14, left));
+  top = Math.max(80, Math.min(vh - cardH - 16, top));
   card.style.left = `${Math.round(left)}px`;
   card.style.top = `${Math.round(top)}px`;
 }
@@ -1049,3 +1382,9 @@ function bindRigHoverPreview() {
 }
 
 init();
+
+// Sync cart when updated by Gear Advisor chatbot
+window.addEventListener('lgn:cart-updated', () => {
+  state.cart = loadCart();
+  renderCart();
+});

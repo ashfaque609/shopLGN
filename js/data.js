@@ -649,15 +649,101 @@ export const RIG_TIERS = [
 ];
 
 export const BRANDS = [
-  { name: 'MSI', filterBrand: 'MSI', tagline: 'GPUs & Boards' },
-  { name: 'ZOTAC', filterBrand: 'ZOTAC', tagline: 'GeForce RTX' },
-  { name: 'CORSAIR', filterBrand: 'Corsair', tagline: 'DDR4 & DDR5' },
-  { name: 'KINGSTON', filterBrand: 'Kingston', tagline: 'FURY DDR5' },
-  { name: 'INTEL', filterBrand: 'Intel', tagline: 'Core 14th Gen' },
-  { name: 'AMD', filterBrand: 'AMD', tagline: 'Ryzen AM5' },
-  { name: 'LG ULTRAGEAR', filterBrand: 'LG', tagline: 'Esports Panels' },
-  { name: 'SANDISK', filterBrand: 'SanDisk', tagline: 'NVMe SSDs' },
-  { name: 'LOGITECH G', filterBrand: 'Logitech', tagline: 'Keyboards' }
+  {
+    name: 'MSI',
+    filterBrand: 'MSI',
+    tagline: 'GPUs & Boards',
+    svg: `<svg viewBox="0 0 88 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 4L28 8V19C28 26 22.5 30.5 16 33C9.5 30.5 4 26 4 19V8L16 4Z" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-width="2"/>
+      <path d="M11 21L13.5 13L16 17.5L18.5 13L21 21" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="25" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="22" font-style="italic" letter-spacing="1">MSI</text>
+    </svg>`
+  },
+  {
+    name: 'ZOTAC',
+    filterBrand: 'ZOTAC',
+    tagline: 'GeForce RTX',
+    svg: `<svg viewBox="0 0 98 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="15,4 26,10 26,26 15,32 4,26 4,10" fill="rgba(245,158,11,0.14)" stroke="#F59E0B" stroke-width="2"/>
+      <path d="M10 13H20L10 23H20" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="24" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="18.5" letter-spacing="1.4">ZOTAC</text>
+    </svg>`
+  },
+  {
+    name: 'CORSAIR',
+    filterBrand: 'Corsair',
+    tagline: 'DDR4 & DDR5',
+    svg: `<svg viewBox="0 0 108 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M7 27C10 20 11 13 9 7C14 10 16 17 13 27H7Z" fill="#FACC15"/>
+      <path d="M14.5 27C18 19 19 11 16.5 4C22 8 24.5 16 21 27H14.5Z" fill="currentColor"/>
+      <path d="M22.5 27C25 21 25.5 15 24 10C28 13 29.5 19 27 27H22.5Z" fill="#FACC15"/>
+      <text x="34" y="24" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="17" letter-spacing="1.2">CORSAIR</text>
+    </svg>`
+  },
+  {
+    name: 'KINGSTON',
+    filterBrand: 'Kingston',
+    tagline: 'FURY DDR5',
+    svg: `<svg viewBox="0 0 112 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="4" y="5" width="24" height="26" rx="5" fill="#DC2626" fill-opacity="0.14" stroke="#DC2626" stroke-width="1.8"/>
+      <path d="M12 11H19L22 15V22L18 26H11V21L14 19L11 16V11Z" fill="#DC2626"/>
+      <circle cx="17.5" cy="15.5" r="1.2" fill="#FFFFFF"/>
+      <text x="34" y="24" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" letter-spacing="0.8">KINGSTON</text>
+    </svg>`
+  },
+  {
+    name: 'INTEL',
+    filterBrand: 'Intel',
+    tagline: 'Core 14th Gen',
+    svg: `<svg viewBox="0 0 92 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="7" width="22" height="22" rx="5" fill="rgba(0,113,197,0.16)" stroke="#0071C5" stroke-width="2"/>
+      <rect x="13" y="13" width="8" height="8" rx="1.5" fill="#0071C5"/>
+      <rect x="36" y="11" width="3.5" height="3.5" fill="#00A4E4"/>
+      <text x="35" y="25" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="19" letter-spacing="-0.4">intel</text>
+    </svg>`
+  },
+  {
+    name: 'AMD',
+    filterBrand: 'AMD',
+    tagline: 'Ryzen AM5',
+    svg: `<svg viewBox="0 0 92 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M6 7H27V28L20.5 21.5V13.5H12.5L6 7Z" fill="#EF4444"/>
+      <path d="M6 16.5L12.5 23V28H6V16.5Z" fill="currentColor"/>
+      <path d="M12.5 28L18 22.5H12.5V28Z" fill="currentColor"/>
+      <text x="34" y="25" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="22" letter-spacing="1.2">AMD</text>
+    </svg>`
+  },
+  {
+    name: 'LG ULTRAGEAR',
+    filterBrand: 'LG',
+    tagline: 'Esports Panels',
+    svg: `<svg viewBox="0 0 112 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="17" cy="18" r="12" fill="#E11D48" fill-opacity="0.15" stroke="#E11D48" stroke-width="2"/>
+      <path d="M17 11V21H22" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="13.2" cy="14.5" r="1.4" fill="#E11D48"/>
+      <text x="35" y="23.5" fill="currentColor" font-family="Rajdhani, sans-serif" font-weight="700" font-size="15.5" letter-spacing="0.6">UltraGear</text>
+    </svg>`
+  },
+  {
+    name: 'SANDISK',
+    filterBrand: 'SanDisk',
+    tagline: 'NVMe SSDs',
+    svg: `<svg viewBox="0 0 106 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="5" y="8" width="22" height="20" rx="4" fill="#E11D48" fill-opacity="0.15" stroke="#E11D48" stroke-width="1.8"/>
+      <path d="M11 14H21M11 18H19M11 22H16" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>
+      <text x="33" y="24" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3">SanDisk</text>
+    </svg>`
+  },
+  {
+    name: 'LOGITECH G',
+    filterBrand: 'Logitech',
+    tagline: 'Keyboards',
+    svg: `<svg viewBox="0 0 112 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M25 14.5C23.5 10.5 19.8 8 15.5 8C9.8 8 5.5 12.4 5.5 18C5.5 23.6 9.8 28 15.5 28C21 28 25 24 25 18.5H16" stroke="#00A8E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="23.5" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="14.5" letter-spacing="-0.2">logitech</text>
+      <text x="95" y="23.5" fill="#00A8E8" font-family="Rajdhani, sans-serif" font-weight="700" font-size="17">G</text>
+    </svg>`
+  }
 ];
 
 export const REVIEWS = [

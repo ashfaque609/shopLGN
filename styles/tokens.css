@@ -65,3 +65,41 @@
   --shadow-cyan: 0 0 28px rgba(92, 212, 220, 0.24);
   --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72);
 }
+
+/* ==========================================================================
+   LIGHT THEME TOKENS — Consistent LetsGameNow Cyan & Coral Red Identity
+   ========================================================================== */
+
+html[data-theme="light"] {
+  --lgn-cyan: #00A4B4;
+  --lgn-cyan-bright: #008B99;
+  --lgn-cyan-deep: #007482;
+  --lgn-cyan-glow: rgba(0, 164, 180, 0.24);
+  --lgn-cyan-subtle: rgba(0, 164, 180, 0.10);
+
+  --lgn-red: #D94848;
+  --lgn-red-bright: #C53838;
+  --lgn-red-glow: rgba(217, 72, 72, 0.22);
+  --lgn-red-subtle: rgba(217, 72, 72, 0.11);
+
+  --bg-canvas: #F3F6FA;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F8FAFD;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-studio-stage: #F4F7FA;
+
+  --ink-primary: #0B1220;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --ink-inverse: #FFFFFF;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-cyan: rgba(0, 164, 180, 0.50);
+
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --shadow-cyan: 0 8px 24px rgba(0, 164, 180, 0.22);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
+}
